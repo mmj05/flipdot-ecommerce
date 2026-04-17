@@ -12,7 +12,6 @@ A full-stack e-commerce application with a **React** frontend and a **Spring Boo
 flipdot/
 ├── frontend/          # React 19 + Vite storefront
 ├── backend/           # Spring Boot 3 REST API
-├── docker-compose.yml # Runs all services together
 └── README.md
 ```
 
@@ -29,7 +28,7 @@ flipdot/
 | **Auth** | JWT (via Axios) | Spring Security + JWT |
 | **Database** | — | PostgreSQL + JPA/Hibernate |
 
-| **Container** | — | Docker + Docker Compose |
+| **Container** | — | Docker|
 
 ---
 
@@ -43,86 +42,6 @@ flipdot/
 - Admin panel — full platform control, category and product CRUD
 - Address book, order history, and user profile management
 
----
-
-## Quick Start
-
-### Prerequisites
-
-- **Docker** and **Docker Compose**
-- (For local dev) Node.js 18+, Java 17+, PostgreSQL
-
-### Run with Docker Compose
-
-```bash
-# 1. Clone the repo
-git clone https://github.com/your-username/flipdot.git
-cd flipdot
-
-# 2. Set up environment variables
-cp .env.example .env
-# Fill in POSTGRES_PASSWORD, SPRING_APP_JWTSECRET, etc.
-
-# 3. Start all services
-docker-compose up --build
-```
-
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:5173 |
-| Backend API | http://localhost:8080 |
-| PostgreSQL | localhost:5432 |
-
-### Run Services Individually
-
-**Backend only (with Docker DB):**
-```bash
-docker-compose up postgres
-cd backend && ./mvnw spring-boot:run -Dspring-boot.run.profiles=docker
-```
-
-**Frontend only:**
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
-
-## Environment Variables
-
-Create a `.env` file at the repo root:
-
-```env
-# Database
-POSTGRES_PASSWORD=your-secure-password
-
-# Backend
-SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/ecommerce
-SPRING_DATASOURCE_USERNAME=postgres
-SPRING_DATASOURCE_PASSWORD=your-secure-password
-SPRING_APP_JWTSECRET=your-jwt-secret-key
-SPRING_APP_JWTEXPIRATIONMS=3600000
-SPRING_APP_JWTEXPIRATIONMSEXTENDED=2592000000
-SERVER_PORT=8080
-
-# Frontend
-VITE_API_BASE_URL=http://localhost:8080
-```
-
----
-
-## Sub-Projects
-
-| Directory | Description |
-|---|---|
-| [`frontend/`](./frontend) | React storefront — components, Redux slices, routing |
-| [`backend/`](./backend) | Spring Boot API — controllers, JPA entities, JWT security, Docker setup |
-
-See each sub-directory's README for detailed setup, project structure, and API reference.
-
----
 
 ## Deployment
 
